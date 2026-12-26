@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@theme inline { --color-bg: var(--bg); --color-side: var(--side); --color-line: var(--line); --color-mute: var(--mute); --color-tape: #f2c230; }
+:root { --bg:#1d232b; --side:#171c23; --line:#333d49; --ink:#e8edf2; --mute:#9aa8b6; color-scheme: dark; }
+:root[data-theme=light] { --bg:#f3f5f7; --side:#e6eaee; --line:#c9d1d9; --ink:#1b222a; --mute:#53606d; color-scheme: light; }
+body { background: var(--bg); color: var(--ink); font-family: "Segoe UI Variable Text", "Segoe UI", sans-serif; }

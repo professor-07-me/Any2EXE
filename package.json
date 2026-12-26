@@ -1,0 +1,63 @@
+{
+ "name": "any2exe",
+ "version": "0.1.0",
+ "private": true,
+ "type": "module",
+ "main": "dist-electron/main.js",
+ "description": "From Project ZIP to Windows Application.",
+ "scripts": {
+  "build": "tsc -p tsconfig.json && tsc -p tsconfig.electron.json && vite build --emptyOutDir",
+  "start": "npm run build && electron .",
+  "sample": "tsc -p tsconfig.electron.json && node tests/build-sample.mjs",
+  "e2e:windows": "tsc -p tsconfig.electron.json && node tests/windows-e2e.mjs",
+  "test": "tsc -p tsconfig.electron.json && node --test tests/*.test.mjs",
+  "dist": "npm run build && electron-builder --win nsis --x64 --publish never"
+ },
+ "build": {
+  "appId": "app.any2exe.desktop",
+  "productName": "Any2EXE",
+  "files": [
+   "dist/**",
+   "dist-electron/**"
+  ],
+  "nsis": {
+   "oneClick": false,
+   "allowToChangeInstallationDirectory": true,
+   "installerIcon": "build/icon.ico",
+   "uninstallerIcon": "build/icon.ico"
+  },
+  "asar": false,
+  "directories": {
+   "output": "release"
+  },
+  "electronLanguages": [
+   "en-US"
+  ],
+  "win": {
+   "icon": "build/icon.ico"
+  }
+ },
+ "devDependencies": {
+  "@tailwindcss/vite": "4.3.5",
+  "@types/node": "22.20.8",
+  "@types/react": "19.3.4",
+  "@types/react-dom": "19.3.0",
+  "@types/yauzl": "3.4.0",
+  "@vitejs/plugin-react": "5.2.0",
+  "electron": "45.8.2",
+  "electron-builder": "26.18.0",
+  "lucide-react": "1.96.0",
+  "playwright-core": "1.66.1",
+  "react": "19.3.1",
+  "react-dom": "19.3.1",
+  "tailwindcss": "4.3.5",
+  "typescript": "5.9.3",
+  "vite": "7.3.8"
+ },
+ "dependencies": {
+  "app-builder-lib": "26.18.0",
+  "decode-ico": "0.4.1",
+  "sharp": "0.35.6",
+  "yauzl": "3.4.0"
+ }
+}
